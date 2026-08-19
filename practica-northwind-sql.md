@@ -41,15 +41,15 @@ Lectura rápida: `||--o{` significa "uno a muchos" (un cliente hace MUCHOS pedid
 
 ### Leyenda de conectores (notación crow's foot)
 
-| Conector | Nombre | Significado |
-|---|---|---|
-| `||` | Exactamente uno | Uno y solo uno (obligatorio) |
-| `o{` | Cero o más | Muchos, puede ser ninguno |
-| `|{` | Uno o más | Al menos uno (obligatorio) |
-| `o|` | Cero o uno | Opcional |
-| `||--o{` | Uno a muchos | Una fila de A se relaciona con MUCHAS de B. Ej: `CUSTOMERS \|\|--o{ ORDERS` — un cliente hace muchos pedidos |
-| `||--|{` | Uno a uno o más | Una fila de A se relaciona con al menos una de B. Ej: `ORDERS \|\|--\|{ ORDER_DETAILS` — un pedido tiene al menos un detalle |
-| `}o--o{` | Muchos a muchos | No aparece en el diagrama porque se resuelve con tabla puente (`ORDER_DETAILS`) |
+| Conector | Nombre | Significado | Dónde aparece |
+|---|---|---|---|
+| `||` | Exactamente uno | Uno y solo uno (obligatorio) | Lado izquierdo de todas las relaciones |
+| `o{` | Cero o más | Muchos, puede ser ninguno | Lado derecho de la mayoría de las relaciones |
+| `|{` | Uno o más | Al menos uno (obligatorio) | `ORDERS` → `ORDER_DETAILS` |
+| `o|` | Cero o uno | Opcional | No se usa en este esquema |
+| `||--o{` | Uno a muchos | Una fila de A se relaciona con MUCHAS de B (cero o más) | `CUSTOMERS`→`ORDERS`, `EMPLOYEES`→`ORDERS`, `SHIPPERS`→`ORDERS`, `PRODUCTS`→`ORDER_DETAILS`, `CATEGORIES`→`PRODUCTS`, `SUPPLIERS`→`PRODUCTS` |
+| `||--|{` | Uno a uno o más | Una fila de A se relaciona con AL MENOS UNA de B | `ORDERS`→`ORDER_DETAILS` — un pedido tiene al menos un detalle |
+| `}o--o{` | Muchos a muchos | Se resuelve con una tabla puente | `ORDERS` ↔ `PRODUCTS` a través de `ORDER_DETAILS` |
 
 ---
 
