@@ -1,0 +1,68 @@
+%% LEYENDA DE CONECTORES (notación crow's foot)
+%%   ||          = exactamente uno (uno y solo uno)
+%%   o{          = cero o más (muchos, puede ser ninguno)
+%%   |{          = uno o más (al menos uno)
+%%   o|          = cero o uno (opcional)
+%%   ||--o{      = uno a muchos  ->  CUSTOMERS ||--o{ ORDERS  (un cliente hace MUCHOS pedidos)
+%%   ||--|{      = uno a uno o más  ->  ORDERS ||--|{ ORDER_DETAILS  (un pedido tiene AL MENOS un detalle)
+%%   }o--o{      = muchos a muchos (no usado acá: se resuelve con tabla puente)
+
+erDiagram
+    CUSTOMERS ||--o{ ORDERS : "hace"
+    EMPLOYEES ||--o{ ORDERS : "atiende"
+    SHIPPERS ||--o{ ORDERS : "entrega"
+    ORDERS ||--|{ ORDER_DETAILS : "contiene"
+    PRODUCTS ||--o{ ORDER_DETAILS : "aparece en"
+    CATEGORIES ||--o{ PRODUCTS : "clasifica"
+    SUPPLIERS ||--o{ PRODUCTS : "provee"
+
+    CUSTOMERS {
+        string customer_id PK
+        string company_name
+        string contact_name
+        string city
+        string country
+    }
+    EMPLOYEES {
+        int employee_id PK
+        string first_name
+        string last_name
+        date hire_date
+    }
+    SHIPPERS {
+        int shipper_id PK
+        string company_name
+    }
+    ORDERS {
+        int order_id PK
+        string customer_id FK
+        int employee_id FK
+        int ship_via FK
+        date order_date
+        date required_date
+        date shipped_date
+    }
+    ORDER_DETAILS {
+        int order_id PK,FK
+        int product_id PK,FK
+        double unit_price
+        int quantity
+        double discount
+    }
+    PRODUCTS {
+        int product_id PK
+        int supplier_id FK
+        int category_id FK
+        string product_name
+        double unit_price
+        int units_in_stock
+    }
+    CATEGORIES {
+        int category_id PK
+        string category_name
+    }
+    SUPPLIERS {
+        int supplier_id PK
+        string company_name
+        string country
+    }
