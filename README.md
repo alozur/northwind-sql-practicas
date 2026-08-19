@@ -2,6 +2,8 @@
 
 Material para aprender SQL desde cero hasta JOINs y agregaciones, usando la base de datos de ejemplo **Northwind** (una empresa ficticia de venta de alimentos).
 
+> 💡 **¿Querés practicar sin instalar un servidor?** Hay una segunda versión con **SQLite** (un simple archivo `.db` que se abre directo en DBeaver): entrá a la carpeta [`chinook/`](chinook/README-chinook.md) — ejercicios + diagrama listos para usar.
+
 ## 📁 Contenido del repo
 
 | Archivo | Qué es |
@@ -10,6 +12,7 @@ Material para aprender SQL desde cero hasta JOINs y agregaciones, usando la base
 | `practica-northwind-sql-soluciones.md` | Las soluciones (¡intentá primero sin mirar!) |
 | `northwind.sql` | El script que crea las tablas y carga los datos |
 | `esquema-northwind.mmd` | El diagrama del esquema en Mermaid |
+| `chinook/` | Versión SQLite (Chinook): base `.db` + ejercicios + diagrama |
 | `README.md` | Esta guía |
 
 ## 🧭 Hoja de ruta
