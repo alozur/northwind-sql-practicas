@@ -89,13 +89,13 @@ El diagrama del esquema está en este mismo README, más abajo. También podés:
 
 ```mermaid
 erDiagram
-    CUSTOMERS ||--o{ ORDERS : "hace"
-    EMPLOYEES ||--o{ ORDERS : "atiende"
-    SHIPPERS ||--o{ ORDERS : "entrega"
-    ORDERS ||--|{ ORDER_DETAILS : "contiene"
-    PRODUCTS ||--o{ ORDER_DETAILS : "aparece en"
-    CATEGORIES ||--o{ PRODUCTS : "clasifica"
-    SUPPLIERS ||--o{ PRODUCTS : "provee"
+    CUSTOMERS ||--o{ ORDERS : "1 cliente hace 0..n pedidos"
+    EMPLOYEES ||--o{ ORDERS : "1 empleado atiende 0..n pedidos"
+    SHIPPERS ||--o{ ORDERS : "1 transportista entrega 0..n pedidos"
+    ORDERS ||--|{ ORDER_DETAILS : "1 pedido contiene 1..n detalles"
+    PRODUCTS ||--o{ ORDER_DETAILS : "1 producto aparece en 0..n detalles"
+    CATEGORIES ||--o{ PRODUCTS : "1 categoria clasifica 0..n productos"
+    SUPPLIERS ||--o{ PRODUCTS : "1 proveedor provee 0..n productos"
 
     CUSTOMERS {
         string customer_id PK
@@ -149,17 +149,7 @@ erDiagram
     }
 ```
 
-### Leyenda de conectores (notación crow's foot)
-
-| Conector | Nombre | Significado | Dónde aparece |
-|---|---|---|---|
-| `||` | Exactamente uno | Uno y solo uno (obligatorio) | Lado izquierdo de todas las relaciones |
-| `o{` | Cero o más | Muchos, puede ser ninguno | Lado derecho de la mayoría de las relaciones |
-| `|{` | Uno o más | Al menos uno (obligatorio) | `ORDERS` → `ORDER_DETAILS` |
-| `o|` | Cero o uno | Opcional | No se usa en este esquema |
-| `||--o{` | Uno a muchos | Una fila de A se relaciona con MUCHAS de B (cero o más) | `CUSTOMERS`→`ORDERS`, `EMPLOYEES`→`ORDERS`, `SHIPPERS`→`ORDERS`, `PRODUCTS`→`ORDER_DETAILS`, `CATEGORIES`→`PRODUCTS`, `SUPPLIERS`→`PRODUCTS` |
-| `||--|{` | Uno a uno o más | Una fila de A se relaciona con AL MENOS UNA de B | `ORDERS`→`ORDER_DETAILS` — un pedido tiene al menos un detalle |
-| `}o--o{` | Muchos a muchos | Se resuelve con una tabla puente | `ORDERS` ↔ `PRODUCTS` a través de `ORDER_DETAILS` |
+**Cómo leer el diagrama:** cada línea ya dice qué significa. Los conectores se leen así: `||` = exactamente uno, `o{` = cero o más, `|{` = uno o más. Ejemplo: `CUSTOMERS ||--o{ ORDERS` → "1 cliente hace 0 o más pedidos". La relación muchos-a-muchos entre `ORDERS` y `PRODUCTS` se resuelve con la tabla puente `ORDER_DETAILS`.
 
 **Clave para entender el negocio:** los clientes hacen pedidos, los empleados los atienden, los transportistas los entregan, y cada pedido contiene productos (a través de `order_details`). Los productos se clasifican en categorías y vienen de proveedores.
 

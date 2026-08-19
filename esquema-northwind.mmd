@@ -1,20 +1,15 @@
-%% LEYENDA DE CONECTORES (notación crow's foot)
-%%   ||          = exactamente uno (uno y solo uno)
-%%   o{          = cero o más (muchos, puede ser ninguno)
-%%   |{          = uno o más (al menos uno)
-%%   o|          = cero o uno (opcional)
-%%   ||--o{      = uno a muchos  ->  CUSTOMERS ||--o{ ORDERS  (un cliente hace MUCHOS pedidos)
-%%   ||--|{      = uno a uno o más  ->  ORDERS ||--|{ ORDER_DETAILS  (un pedido tiene AL MENOS un detalle)
-%%   }o--o{      = muchos a muchos (no usado acá: se resuelve con tabla puente)
+%% Cómo leer: cada relación dice qué significa en el rótulo.
+%% Conectores: || = exactamente uno · o{ = cero o más · |{ = uno o más · o| = cero o uno
+%% Ej: CUSTOMERS ||--o{ ORDERS = "1 cliente hace 0 o más pedidos"
 
 erDiagram
-    CUSTOMERS ||--o{ ORDERS : "hace"
-    EMPLOYEES ||--o{ ORDERS : "atiende"
-    SHIPPERS ||--o{ ORDERS : "entrega"
-    ORDERS ||--|{ ORDER_DETAILS : "contiene"
-    PRODUCTS ||--o{ ORDER_DETAILS : "aparece en"
-    CATEGORIES ||--o{ PRODUCTS : "clasifica"
-    SUPPLIERS ||--o{ PRODUCTS : "provee"
+    CUSTOMERS ||--o{ ORDERS : "1 cliente hace 0..n pedidos"
+    EMPLOYEES ||--o{ ORDERS : "1 empleado atiende 0..n pedidos"
+    SHIPPERS ||--o{ ORDERS : "1 transportista entrega 0..n pedidos"
+    ORDERS ||--|{ ORDER_DETAILS : "1 pedido contiene 1..n detalles"
+    PRODUCTS ||--o{ ORDER_DETAILS : "1 producto aparece en 0..n detalles"
+    CATEGORIES ||--o{ PRODUCTS : "1 categoria clasifica 0..n productos"
+    SUPPLIERS ||--o{ PRODUCTS : "1 proveedor provee 0..n productos"
 
     CUSTOMERS {
         string customer_id PK
