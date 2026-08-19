@@ -28,16 +28,26 @@ Este diagrama muestra cómo se relacionan las tablas. Podés verlo renderizado e
 
 ```mermaid
 erDiagram
-    CUSTOMERS ||--o{ ORDERS : "1 cliente hace 0..n pedidos"
-    EMPLOYEES ||--o{ ORDERS : "1 empleado atiende 0..n pedidos"
-    SHIPPERS ||--o{ ORDERS : "1 transportista entrega 0..n pedidos"
-    ORDERS ||--|{ ORDER_DETAILS : "1 pedido contiene 1..n detalles"
-    PRODUCTS ||--o{ ORDER_DETAILS : "1 producto aparece en 0..n detalles"
-    CATEGORIES ||--o{ PRODUCTS : "1 categoria clasifica 0..n productos"
-    SUPPLIERS ||--o{ PRODUCTS : "1 proveedor provee 0..n productos"
+    CUSTOMERS ||--o{ ORDERS : "hace"
+    EMPLOYEES ||--o{ ORDERS : "atiende"
+    SHIPPERS ||--o{ ORDERS : "entrega"
+    ORDERS ||--|{ ORDER_DETAILS : "contiene"
+    PRODUCTS ||--o{ ORDER_DETAILS : "aparece en"
+    CATEGORIES ||--o{ PRODUCTS : "clasifica"
+    SUPPLIERS ||--o{ PRODUCTS : "provee"
 ```
 
-**Cómo leer el diagrama:** cada línea ya dice qué significa. Los conectores se leen así: `||` = exactamente uno, `o{` = cero o más, `|{` = uno o más. Ejemplo: `CUSTOMERS ||--o{ ORDERS` → "1 cliente hace 0 o más pedidos". La relación muchos-a-muchos entre `ORDERS` y `PRODUCTS` se resuelve con la tabla puente `ORDER_DETAILS`.
+**Cómo se lee (en cristiano):**
+
+- `customers` → `orders`: 1 cliente → **1 o más** pedidos
+- `employees` → `orders`: 1 empleado → **1 o más** pedidos
+- `shippers` → `orders`: 1 transportista → **1 o más** pedidos
+- `orders` → `order_details`: 1 pedido → **1 o más** detalles
+- `products` → `order_details`: 1 producto → **1 o más** detalles
+- `categories` → `products`: 1 categoría → **1 o más** productos
+- `suppliers` → `products`: 1 proveedor → **1 o más** productos
+
+Los conectores del diagrama (`||`, `o{`, `|{`) son solo la forma gráfica de decir eso mismo. La relación muchos-a-muchos entre `orders` y `products` se resuelve con la tabla puente `order_details`.
 
 ---
 
