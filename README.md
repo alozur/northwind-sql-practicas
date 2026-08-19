@@ -23,23 +23,16 @@ Material para aprender SQL desde cero hasta JOINs y agregaciones, usando la base
 
 ---
 
-## Paso 1 — Levantar PostgreSQL
+## Paso 1 — Instalar PostgreSQL (Windows)
 
-Necesitás un servidor PostgreSQL. Dos opciones:
+DBeaver es solo el "visor" (el cliente): necesita un servidor PostgreSQL detrás. En Windows se instala con el instalador oficial:
 
-**Opción A — Docker (recomendada):**
+1. Bajá el instalador de [postgresql.org/download/windows](https://www.postgresql.org/download/windows/) (la versión más reciente para Windows x86-64).
+2. Ejecutalo y seguí el asistente (Next, Next...).
+3. En el paso que pide **password**, poné una contraseña para el usuario `postgres` — **guardala bien**, la vas a usar en DBeaver.
+4. Dejá el puerto por defecto (`5432`) y terminá la instalación.
 
-```bash
-docker run -d --name postgres-practicas \
-  -e POSTGRES_USER=postgres \
-  -e POSTGRES_PASSWORD=tu_password \
-  -p 5432:5432 \
-  postgres:14
-```
-
-**Opción B — Instalador local:** bajalo de [postgresql.org/download](https://www.postgresql.org/download/) e instalalo. Durante la instalación te pide la contraseña del usuario `postgres` — guardala bien.
-
-> En ambos casos recordá tu contraseña: la vas a usar en DBeaver.
+> 💡 Alternativa solo si algún día usás Docker: `docker run -d --name postgres-practicas -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=tu_password -p 5432:5432 postgres:14`
 
 ## Paso 2 — Instalar DBeaver
 

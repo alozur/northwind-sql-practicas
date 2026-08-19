@@ -4,8 +4,8 @@ Práctica progresiva para aprender SQL desde cero hasta consultas avanzadas con 
 
 ## Cómo usar esta guía
 
-- Conectate a la base `northwind` desde **pgAdmin** (o DBeaver).
-- Abrí el **Query Tool** / editor SQL y ejecutá cada ejercicio.
+- Conectate a la base `northwind` desde **DBeaver**.
+- Abrí el **editor SQL** de DBeaver y ejecutá cada ejercicio.
 - **No mires las soluciones** (`practica-northwind-sql-soluciones.md`) hasta intentar el ejercicio por tu cuenta.
 - Tip: si una consulta no te sale, dividila en partes más chicas y probá cada parte.
 
